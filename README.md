@@ -5,15 +5,14 @@
 A local job-search assistant: find openings, explain eligibility and skill gaps,
 prepare truthful resumes, then stop for the person's decision.
 
-**Public v1 preview:** [v1.0.0-rc.1](https://github.com/MohamedAliTrabelsiSE/job-search-agency/releases/tag/v1.0.0-rc.1)
+**Stable release:** [v1.0.0](https://github.com/MohamedAliTrabelsiSE/job-search-agency/releases/tag/v1.0.0)
 — [what changed](CHANGELOG.md). Existing users should review the upgrade notes.
 
 [GitHub Releases](https://github.com/MohamedAliTrabelsiSE/job-search-agency/releases)
 · [v1 roadmap](docs/release-v1.md) · [v1 release notes](docs/release-v1-notes.md)
 
-This release candidate includes the v1 changes below for public testing. The
-planned external-user trial remains outstanding before a stable v1 release.
-The previous stable release is [v0.3.1](https://github.com/MohamedAliTrabelsiSE/job-search-agency/releases/tag/v0.3.1).
+The maintainer completed manual review and approved v1 as stable, explicitly
+waiving the planned external-user trial. The previous stable release is [v0.3.1](https://github.com/MohamedAliTrabelsiSE/job-search-agency/releases/tag/v0.3.1).
 
 This project is in active development, and early-user feedback is welcome. It runs
 locally and prepares application files; you review the full job ad, verify uncertain

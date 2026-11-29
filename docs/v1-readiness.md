@@ -1,15 +1,15 @@
-# v1 development readiness
+# v1.0.0 acceptance record
 
-Observations below are from 29 November 2026. The user authorized pushing,
-merging and publishing the completed updates. They are released for public
-testing as v1.0.0-rc.1; the external trial and manual stable-release acceptance
-remain pending. Implementation checks and external acceptance are separate.
+On 29 November 2026, the maintainer stated that manual review was complete,
+accepted the release as stable and explicitly waived the planned 3–5 external-user
+trial. v1.0.0 promotes the reviewed v1.0.0-rc.1 implementation with documentation
+updates only. External-user testing was not performed or claimed.
 
 | Area | Observed outcome | Limit |
 | --- | --- | --- |
 | Actual AI team | Two fictional jobs assessed by `/root/live_theo`, written by `/root/live_maya` and independently reviewed by `/root/live_marco`, all in Codex | Other hosts still need observed acceptance |
 | Revision loop | Marco requested editorial changes; Maya revised once and Marco approved each exact final draft | Review cannot invent missing source evidence |
-| Documents | Two CVs and two letters rendered; all four one page, all page images inspected, DOCX/PDF paragraphs matched | No employer ATS test or user writing acceptance |
+| Documents | Two CVs and two letters rendered; all four one page, all page images inspected, DOCX/PDF paragraphs matched | No employer ATS test; maintainer manual acceptance recorded below |
 | Quality benchmark | 24 fictional cases match expectations: false recommendations 0/11, missed suitable jobs 0/13, eligibility 0/24, selection 0/24, unsupported claims 0/13 drafted cases, decision mismatch 0/24 | Small offline corpus, not live market accuracy |
 | Employer evidence | Recording/review, separate fields, ad binding, seven-day expiry, contradictions and revocation covered by focused and workflow regressions | Records attest operator review; no employer authentication |
 | Storage | Actual v0.3.1 tag archive demo upgraded and recovered; 21 original files retained byte-for-byte, recovered SQLite history matched, repeat upgrade no-op; Windows long-path backup regression fixed | Inspect restored absolute historical pointers and start a fresh search |
@@ -45,15 +45,17 @@ Private rehearsal records are `tmp/v1-clean-install-acceptance.json` and
 external users. CI must run on the eventual publication commit; local Windows
 checks do not establish a current Linux CI result.
 
-## Remaining stable-release acceptance
+## Maintainer acceptance
 
-1. Conduct the planned 3–5 external-user trial. Record first-run friction,
-   supported environments and defects privately; resolve blocking findings.
-2. Have the person inspect the writing, application PDFs and README using
-   [manual testing](manual-testing.md). Record actual acceptance in ignored
-   `tmp/user-acceptance.md`; no acceptance is prefilled.
-3. Review the final diff/archive for private files, run CI for the chosen commit,
-   then obtain the person's merge/publication decision.
+The maintainer's instruction on 29 November 2026 was:
 
-The implementation is available for review. Stable v1 acceptance remains pending
-until these observations exist. Development checks create no merge, tag or release.
+> ok skip the 3–5 external users i made my manual review and i see that it's stable
+
+This records the person's own assessment and waiver. It does not claim a specific
+manual-test checklist was executed or that external users participated. Earlier
+instructions to push, merge and publish remain authorized. The application
+approval rules remain unchanged: each real application still requires approval.
+
+Before stable publication, rerun CI for the chosen commit, review public archive
+contents, and preserve all original README artwork and media references. The
+v1.0.0 release contains the same application implementation as v1.0.0-rc.1.
