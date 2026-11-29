@@ -241,8 +241,9 @@ Recover into a separate empty root and compare profile confirmation and history;
 never test recovery over the person's active installation.
 
 Use [v1 readiness](v1-readiness.md) to distinguish the agent-operated checks from
-the planned 3–5 external-user trial. Record actual tester observations and resolve
-blocking findings before calling v1 stable.
+the originally planned 3–5 external-user trial. For v1.0.0 the maintainer explicitly
+waived that trial after manual review and accepted the release as stable. No
+external-user testing is claimed. Record future tester observations as they occur.
 
 Review the README and release draft visually before publication. The office scene
 must remain first; all six active GIFs, five static companions, reduced-motion

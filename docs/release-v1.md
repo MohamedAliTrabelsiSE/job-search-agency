@@ -4,8 +4,10 @@ The v1 promise: bring a resume, confirm preferences, find relevant openings,
 understand gaps, and receive truthful application documents with explained decisions.
 This roadmap extends docs/implementation-plan.md; it does not replace its safeguards.
 The [release notes](release-v1-notes.md) and [changelog](../CHANGELOG.md) track
-the v1.0.0-rc.1 public testing release. Stable v1 still requires the external
-trial and manual acceptance described below.
+the stable v1.0.0 release. On 29 November 2026 the maintainer completed manual
+review, accepted v1 as stable and waived the planned 3–5 external-user trial.
+The milestone table preserves the original plan; the
+[acceptance record](v1-readiness.md) records the final release decision.
 
 ## Milestones
 
@@ -17,9 +19,9 @@ trial and manual acceptance described below.
 | v1.0.0-rc.1: external trial | Feature freeze and 3–5 testers with private acceptance records | First-run friction and blocking defects are recorded and resolved; no real candidate data in public reports |
 | v1.0.0: stable release | Supported environments, upgrade/recovery instructions, release notes and reviewed release contents | Automated and manual acceptance complete; user approves merging/publishing |
 
-Milestone names are proposed versions, not published releases or readiness claims.
-Choose dates after initial tester feedback. The setup command alone does not
-complete v0.4: external first-run acceptance is still required.
+The table records the original milestones. v1.0.0-rc.1 was published for testing;
+v1.0.0 is accepted by the maintainer. The external trial was waived rather than
+completed, so the release makes no external-user validation claim.
 
 ## Setup implementation
 
@@ -42,7 +44,7 @@ complete v0.4: external first-run acceptance is still required.
   the last processed successful-run pointer.
 - Regression checks use fictional profiles/ads and injected failures. The
   [reviewed 24-case evaluation](search-quality.md) is implemented; external
-  first-user acceptance remains outstanding.
+  first-user acceptance was waived by the maintainer for v1.0.0.
 
 ## Completed implementation for the remaining v1 work
 
@@ -85,7 +87,8 @@ input/draft hashes and failure behavior. These records are operator attestations
 not proof of execution. An actual Codex Theo/Maya/Marco run completed for two
 fictional jobs, including one revision and independent recheck per job, followed
 by rendering and visual inspection. See the [readiness record](v1-readiness.md).
-Other hosts and external users still need their own observed acceptance.
+Other-host execution remains unverified. The external-user release trial was
+waived by the maintainer; it is not recorded as completed.
 
 The current application-CV policy supersedes earlier complete-project application
 examples: each job includes only confirmed requested skills and up to three strongest

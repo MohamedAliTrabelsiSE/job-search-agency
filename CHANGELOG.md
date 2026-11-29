@@ -1,5 +1,17 @@
 # Changelog
 
+## [v1.0.0](https://github.com/MohamedAliTrabelsiSE/job-search-agency/releases/tag/v1.0.0) — 2026-11-29
+
+### Stable release
+
+- Promote the reviewed v1.0.0-rc.1 implementation to stable after the maintainer's
+  manual review and explicit acceptance. The maintainer waived the planned
+  3–5 external-user trial; no external-user validation is claimed.
+- Update release links, acceptance records and documentation. Application code,
+  templates, dependencies and README artwork are unchanged from the candidate.
+- Windows and Linux CI passed for the candidate. Stable-commit CI is checked
+  again before publication.
+
 ## [v1.0.0-rc.1](https://github.com/MohamedAliTrabelsiSE/job-search-agency/releases/tag/v1.0.0-rc.1) — 2026-11-29
 
 Public release candidate for testing the v1 workflow. See the

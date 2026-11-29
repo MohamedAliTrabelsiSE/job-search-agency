@@ -1,8 +1,9 @@
-# v1.0.0-rc.1 release notes
+# v1.0.0 release notes
 
-**Public release candidate — 29 November 2026.** This prerelease makes the v1
-updates available for testing. The planned external-user trial and manual stable
-acceptance remain pending. The previous stable release is
+**Stable release — 29 November 2026.** The maintainer completed manual review,
+accepted v1 as stable and waived the planned 3–5 external-user trial. Application
+code is unchanged from v1.0.0-rc.1; external-user testing is not claimed. The
+previous stable release is
 [v0.3.1](https://github.com/MohamedAliTrabelsiSE/job-search-agency/releases/tag/v0.3.1).
 
 ## What changed
@@ -68,21 +69,17 @@ snapshots, upgrade and recovery into a separate empty root. Changed profiles sti
 need renewed confirmation. The [readiness record](v1-readiness.md) separates
 observed engineering checks from external/manual release acceptance.
 
-## Before stable v1 publication
+## Release acceptance
 
-- Inspect the completed two-job Codex Theo/Maya/Marco rehearsal and its exact
-  records. Pending packets and automated demos do not represent an AI review.
-- Complete the [manual checks](manual-testing.md), including user acceptance of
-  setup, writing specificity, PDF layout, the three-page gate and conversion recovery.
-- Review the 24-case quality evaluation and upgrade/recovery evidence; conduct
-  the planned 3–5 external-user trial and resolve blocking findings.
-- Run the final automated checks and inspect current CI results for the chosen
-  release commit; earlier local results are not evidence for a later commit.
-- Verify all README animation/static references, reduced-motion sources and asset
-  diffs using [the visual guide](visuals.md). Preserve the original visual story.
-- Review the release contents and branch diff for private data and credentials.
-- Confirm the final scope/version and obtain manual acceptance before merging,
-  tagging or publishing the release.
+The [acceptance record](v1-readiness.md) records the maintainer's manual review
+and explicit waiver of the external-user trial. The actual two-job independent
+Codex team rehearsal, document inspection, 191 local regression tests, 24-case
+fictional benchmark and upgrade/recovery rehearsal remain the engineering evidence.
+Windows/Linux CI is checked again for the stable commit before publication.
+
+Known boundaries remain: other assistant hosts need actual independent contexts;
+fictional tests do not establish live market accuracy or an employer ATS score.
+Keep private profiles, generated applications and history out of the release.
 
 Use the [v1 roadmap](release-v1.md) and [changelog](../CHANGELOG.md) as
 the scope references. Application submission remains a separate, specific-card
