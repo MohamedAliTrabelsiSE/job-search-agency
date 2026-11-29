@@ -11,6 +11,7 @@ SCOUTS = {
     "dach": "Nico",
     "benelux-ie": "Lina",
     "nordics": "Esme",
+    "relocation": "Remy",
 }
 
 

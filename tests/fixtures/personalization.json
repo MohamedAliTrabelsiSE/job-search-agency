@@ -1,0 +1,125 @@
+{
+  "facts": {
+    "name": "Ada Okonkwo",
+    "headline_default": "Software Engineer",
+    "email": "ada.okonkwo@example.com",
+    "phone": "+20 100 000 0000",
+    "location": "Cairo, Egypt",
+    "links": [
+      {
+        "text": "GitHub",
+        "url": "https://github.com/example"
+      }
+    ],
+    "languages": "English (C1), Arabic (native)",
+    "activities": "",
+    "never_add": [
+      "Kubernetes",
+      "Go"
+    ],
+    "tech": [
+      [
+        "Languages",
+        "TypeScript, Python"
+      ],
+      [
+        "Web",
+        "React, Node.js, REST APIs, PostgreSQL, Playwright"
+      ]
+    ],
+    "experience": [
+      {
+        "title": "Software Engineer",
+        "dates": "2024 \u2013 present",
+        "company": "Example Studio",
+        "stack": "TypeScript, React, Node.js, PostgreSQL",
+        "bullets": [
+          "Built REST APIs in TypeScript with PostgreSQL transactions for order processing.",
+          "Implemented React onboarding forms with keyboard navigation and clear validation errors.",
+          "Added Playwright tests for account registration and form validation.",
+          "Reduced duplicate webhook processing by adding idempotency checks and retry handling."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "name": "Order Relay",
+        "stack": "TypeScript, Node.js",
+        "bullets": [
+          "Built a webhook integration with idempotency checks and retry handling."
+        ]
+      },
+      {
+        "name": "Signup Studio",
+        "stack": "React, TypeScript",
+        "bullets": [
+          "Built accessible React registration forms with keyboard navigation."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "degree": "Engineering degree",
+        "dates": "2020 \u2013 2025",
+        "school": "Example University"
+      }
+    ]
+  },
+  "preferences": {
+    "interest": "remote",
+    "current_country": "Egypt",
+    "needs_visa_sponsorship": true,
+    "places": [
+      "Germany",
+      "Netherlands"
+    ],
+    "work_right": {
+      "relocation": "Open to relocation; requires visa sponsorship",
+      "remote": "Will keep working remotely from Egypt"
+    }
+  },
+  "reports": [
+    {
+      "scout": "worldwide",
+      "sources": [
+        {
+          "platform": "ashby",
+          "company": "fictional-comparison",
+          "status": "healthy",
+          "jobs": 2
+        }
+      ],
+      "errors": [],
+      "market_discovery": {
+        "mode": "fixture",
+        "exhaustive": false
+      },
+      "candidates": [
+        {
+          "path": "worldwide",
+          "decision": "recommended",
+          "eligibility": {
+            "status": "eligible"
+          },
+          "company": "Order Bridge",
+          "title": "Backend Engineer",
+          "url": "https://example.com/api",
+          "description": "Responsibilities:\nBuild order processing REST APIs and reliable webhook integrations.\nHandle retries and prevent duplicate processing.\nRequired:\nTypeScript, Node.js and PostgreSQL.\nWork from anywhere in the world.",
+          "location": "Remote, Global"
+        },
+        {
+          "path": "worldwide",
+          "decision": "recommended",
+          "eligibility": {
+            "status": "eligible"
+          },
+          "company": "Welcome Studio",
+          "title": "Frontend Engineer",
+          "url": "https://example.com/web",
+          "description": "Responsibilities:\nBuild accessible React onboarding forms with keyboard navigation.\nTest account registration and form validation.\nRequired:\nReact, TypeScript and Playwright.\nWork from anywhere in the world.",
+          "location": "Remote, Global"
+        }
+      ]
+    }
+  ]
+}

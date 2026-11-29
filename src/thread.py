@@ -6,7 +6,7 @@ from load_config import load_json
 from names import ATS, INBOX, LEAD, RANKER, SCOUTS, WRITER
 from places import scouts_for
 
-ORDER = ("worldwide", "dach", "benelux-ie", "nordics")
+ORDER = ("worldwide", "dach", "benelux-ie", "nordics", "relocation")
 
 
 def _line(speaker, listener, text):

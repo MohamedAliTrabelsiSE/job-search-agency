@@ -4,7 +4,11 @@ description: Verify factual provenance and rendered PDF quality for resumes gene
 ---
 
 Follow `prompts/ats.md`. Compare the draft with confirmed facts and the full ad;
-run `ats_check.findings` with preferences. Keep every role/project/language.
+run `ats_check.findings` with preferences. Keep the general preview complete.
+For job-specific application CVs, verify requested confirmed skills and the
+strongest matching project subset against `cv_selection.json`. Keep every role,
+role bullet, selected-project bullet, education and spoken language. Verify the
+application PDF has one to three pages; an oversized output is blocked for review.
 Automated bullets match source claims; unverified rewrites are findings.
 
 Give Maya findings once and recheck once. Render with the approved template and

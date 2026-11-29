@@ -13,6 +13,9 @@ ashby:
   - posthog
   - resend
   - supabase
+  # Public search leads verified 2026-11-28; source-expansion.snapshot.json.
+  - WunderGraph
+  - zapier
 lever:
   - spotify
 greenhouse:

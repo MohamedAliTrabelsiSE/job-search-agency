@@ -292,10 +292,11 @@ class PipelineTest(unittest.TestCase):
             (root/'data/preferences.json').write_text(json.dumps(prefs), encoding='utf-8')
             confirm(root, FACTS['name'])
             reports = load_json(ROOT/'tests/fixtures/scout-reports.json')['reports']
-            with patch('morning.render_files') as renderer:
+            with patch('morning.render_files') as renderer, patch('morning.render_cover_letter_files') as letter_renderer:
                 result = run_workflow(root, reports, render=True, read_mail=False)
             self.assertEqual(result['errors'], [])
             self.assertEqual(renderer.call_count, 2)
+            self.assertEqual(letter_renderer.call_count, 2)
             for call in renderer.call_args_list:
                 self.assertEqual(call.args[0]['work_right'], prefs['work_right']['remote'])
             shortlist = load_json(root/'data/runs'/result['run_id']/'shortlist.json')

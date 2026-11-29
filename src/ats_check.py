@@ -13,7 +13,10 @@ def _blob(cv):
     return json.dumps(cv, ensure_ascii=False).lower()
 
 
-def findings(cv, facts, card, preferences=None):
+def findings(cv, facts, card, preferences=None, allow_summary_prose=False):
+    """Check fixed facts; allowing prose does not attest an AI or semantic review."""
+    from cv_selection import selection_for
+    selection = selection_for(facts, card)
     text = _blob(cv)
     found = []
     def flag(severity, quote, action):
@@ -30,10 +33,13 @@ def findings(cv, facts, card, preferences=None):
         identity_fields = ('company','title','dates') if section == 'experience' else ('degree','school','dates') if section == 'education' else ('name',)
         def identity(item):
             return tuple(item.get(field) for field in identity_fields)
+        expected_entries = ([facts['projects'][i] for i in selection['project_indices']]
+                            if section == 'projects' else facts.get(section) or [])
         source = {identity(item): item for item in facts.get(section) or []}
         items = cv.get(section) or []
-        if len(items) != len(facts.get(section) or []) or {identity(item) for item in items} != set(source):
-            flag('coverage', section, 'restore every confirmed entry exactly once')
+        if len(items) != len(expected_entries) or {identity(item) for item in items} != {identity(item) for item in expected_entries}:
+            flag('selection' if section == 'projects' and selection['scope'] == 'application' else 'coverage',
+                 section, 'restore the expected source-backed selection exactly once')
         for item in items:
             original = source.get(identity(item))
             if not original:
@@ -54,9 +60,15 @@ def findings(cv, facts, card, preferences=None):
     def skill_bits(rows):
         return {part.strip().casefold() for row in rows or []
                 for part in str(row.get('items','') if isinstance(row,dict) else row[1]).split(',') if part.strip()}
-    extra = skill_bits(cv.get('tech')) - skill_bits(facts.get('tech'))
+    from cv_selection import confirmed_inventory
+    source_skill_labels = skill_bits(facts.get('tech')) | {skill.casefold() for skill in confirmed_inventory(facts)}
+    extra = skill_bits(cv.get('tech')) - source_skill_labels
     if extra:
         flag('factual', ', '.join(sorted(extra)), 'remove unconfirmed entries from the skills section')
+    if skill_bits(cv.get('tech')) != {skill.casefold() for skill in selection['skills']}:
+        flag('selection', 'skills', 'use only the confirmed skills requested for this job')
+    if cv.get('scope') != selection['scope'] or cv.get('page_limit') != selection['page_limit']:
+        flag('selection', 'CV scope or page limit', 'restore the application/general selection policy')
     from matching import skills_in
     known_skills = skills_in(json.dumps({k:facts.get(k) for k in ('tech','experience','projects')}))
     extra_skills = skills_in(_blob(cv)) - known_skills
@@ -65,11 +77,13 @@ def findings(cv, facts, card, preferences=None):
     numbers = set(re.findall(r'\b\d+(?:[.,]\d+)?%?', json.dumps(facts)))
     for number in set(re.findall(r'\b\d+(?:[.,]\d+)?%?', cv.get('summary') or '')) - numbers:
         flag('factual', number, 'remove an unconfirmed number from the overview')
-    if len((cv.get('summary') or '').split()) < 20:
-        flag('format', 'overview', 'restore the professional overview from the source roles and projects')
+    if not (cv.get('summary') or '').strip():
+        flag('format', 'overview', 'provide a concise source-backed overview')
     from draft_cv import _overview, _words, _skill_bits
+    from tailoring import evidence_plan
     target = _words(f"{card.get('title') or ''} {card.get('description') or card.get('excerpt') or ''}")
-    if cv.get('summary') != _overview(facts, target, cv.get('work_right') or '', cv.get('experience'), cv.get('projects')):
+    if not allow_summary_prose and cv.get('summary') != _overview(facts, target, cv.get('work_right') or '', cv.get('experience'), cv.get('projects'), evidence_plan(facts, card),
+                                    selection['skills'] if selection['scope'] == 'application' else None):
         flag('factual', 'overview provenance', 'regenerate the overview from confirmed fields; review free-form rewrites separately')
     expected_contact = [[part for part in (facts.get('phone'),facts.get('email'),facts.get('location')) if part] + list(facts.get('links') or [])]
     if cv.get('contact') != expected_contact:

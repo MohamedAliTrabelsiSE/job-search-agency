@@ -31,6 +31,13 @@ negative skill statements cannot establish expertise.
 
 ## 2. Exercise the complete fictional workflow
 
+Before the demo, run `python src/doctor.py --root tmp/setup-check` (use the same
+Python environment as the demo). Expect missing onboarding to be a warning,
+not an installation failure. It must not create that root or print personal facts.
+`--require-profile` must exit 2 for an empty root. Missing dependencies are errors
+with install instructions; missing PDF support still permits `--no-render`.
+`--require-pdf` checks detection only: inspect actual output below separately.
+
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 src/demo.py --root tmp/my-demo
 ```
@@ -54,9 +61,62 @@ Expected:
 - Every PDF retains the fictional candidate's role, project and languages.
 - `ats.json` distinguishes factual checks from PDF rendering and visual review.
 
+Open the run's `thread.md`. Expect TypeScript first, Go second, and the relocation
+job third, with all three original posting links and full ad text. Both generated
+job folders and their files must be linked. Go remains a visible missing skill.
+The relocation question must ask about work-visa sponsorship, quote the relocation
+support context, and show no application resume. Confirm coverage shows two
+healthy boards, one failed board and the fictional error. Fixture discovery must
+not be described as a live market search. With `--no-render`, PDFs are not checked.
+
+For automated failure-path checks, run
+`python -m unittest discover -s tests -p test_handoff.py`. These use fictional
+boards and injected converter failures to verify that failed searches get an
+error handoff without replacing the previous run pointer, and failed conversion
+does not appear as PDF success. No live board calls are needed for these checks.
+
 Open both PDFs and DOCX files. Check readability, no clipping/overlap, correct
 contacts, same content, clickable contact links, and sensible pagination. Long
 resumes can continue to another page; the approved layout stays unchanged.
+
+Each of the two generated folders must also contain `cover_letter.json` and
+`cover_letter.txt`. With rendering enabled, open `cover_letter.pdf` and
+`cover_letter.docx` too: confirm the exact company/role, supported source claims,
+work-right statement, readable page flow and matching contents. Go may appear in
+the target role's title; the candidate must never claim Go experience. The
+uncertain relocation job must have neither a resume nor a cover letter.
+Inspect `ats.json`: cover-letter facts and PDF state are independent fields.
+Run `python -m unittest discover -s tests -p test_cover_letter.py` for fictional
+claim-tampering and conversion-failure safeguards.
+
+Run `demo.py --scenario personalization --root tmp/personalization-review` to
+review specificity using a richer fictional profile. Compare both letters and
+CVs against their full ads and `writing_brief.json`. Expect API/transaction/retry
+evidence for the backend job, accessibility/onboarding/Playwright evidence for the
+frontend job, different overviews and leading bullets, and every original role
+and role bullet in both CVs. Only Order Relay should appear as a backend project;
+only Signup Studio should appear as a frontend project. Each selected project's
+original bullets must remain. The frontend letter must not select an unrelated
+API example solely because TypeScript overlaps. No source achievement may change
+tense, outcome or tool. Thin supporting evidence must be disclosed. Give a separate
+pass/fail on writing specificity, repetition and tone: a factual pass is not your
+acceptance of the prose.
+
+Check `cv_selection.json` for omitted skills/projects. The frontend skills should
+be React, TypeScript and Playwright; the backend skills should reflect its API,
+TypeScript, Node.js and PostgreSQL requests. Unrequested skills must be absent,
+and requested optional skills appear only when confirmed. Check the general preview
+still has both projects and the complete skill inventory. Application PDFs must
+have at most three pages. `test_cv_selection.py` verifies the three/four-page
+boundary and that oversized conversion preserves previous files. A length failure
+requires review; it must not be presented as a complete application package.
+
+For wider discovery, review `employers.py queries` on a confirmed disposable
+profile. Each technology and destination must have separate searches. A France
+destination should select Remy's `relocation` route and use relocation rules;
+remote interest alone must still select only `worldwide`. Public-search result
+imports for that route use `scouts: ["relocation"]`. No market coverage or visa
+conclusion follows from a generated query or successful source response.
 
 ## 3. Verify safeguards with disposable data
 
@@ -120,6 +180,22 @@ local state. Do not record a real submission without observed employer evidence.
 
 ## Acceptance record
 
+### Actual agent team versus automated baseline
+
+Run the confirmed fictional profile with `morning.py --root ROOT --fixture
+tests/fixtures/personalization.json --skip-inbox --review-mode team`. Expect
+`awaiting_team`, two pending packets, no final generated PDFs and no invented
+agent events. Follow `docs/agent-team.md` through real host tools when available.
+Verify provider/agent IDs, original input hashes, exact reviewed draft hashes,
+Marco findings, one Maya revision and the recheck. Missing/unavailable agents must
+remain pending. The offline `test_team.py` tests use simulated result records;
+passing them does not demonstrate that a model ran.
+
+Try a stale review after changing the draft/ad, the writer's ID as reviewer ID,
+and a second revision in disposable data: each must be rejected. A letter
+conversion failure must preserve the whole previous CV/letter package. Confirm
+no-render finalization and actual PDF/visual review are reported separately.
+
 ### Suitability and coverage corrections
 
 Run the focused regressions as well as the full suite:
@@ -154,6 +230,28 @@ Without search results, the report must say seed_only. Adding seed tokens alone
 is not employer discovery. Expanded results still do not cover the entire market.
 
 ### Record your decision
+
+Before release acceptance, run the [reviewed quality benchmark](search-quality.md),
+the [upgrade/recovery rehearsal](data-formats.md) with disposable copies, and the
+[employer-evidence workflow](employer-evidence.md) with fictional evidence.
+An unreviewed reply must not resolve eligibility. An accepted reply may resolve
+an unknown field, but a contradictory, expired or revoked reply must block the
+current packet. Confirm that narrower hiring-country evidence stays restrictive.
+Recover into a separate empty root and compare profile confirmation and history;
+never test recovery over the person's active installation.
+
+Use [v1 readiness](v1-readiness.md) to distinguish the agent-operated checks from
+the planned 3–5 external-user trial. Record actual tester observations and resolve
+blocking findings before calling v1 stable.
+
+Review the README and release draft visually before publication. The office scene
+must remain first; all six active GIFs, five static companions, reduced-motion
+sources and direct static links must remain available. Expand each technical
+details block. Review the asset/reference diff against the accepted base: text-only
+documentation updates should leave the existing image bytes unchanged. Follow
+`docs/visuals.md` for intentional artwork updates. Confirm `CHANGELOG.md` and the
+draft release notes describe unreleased work without replacing the published
+release/version links prematurely.
 
 Save your results in `tmp/user-acceptance.md`: date, branch/commit, commands,
 pass/fail for each section, PDF observations and any surprises. Keep real candidate

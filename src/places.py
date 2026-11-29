@@ -20,7 +20,7 @@ def scouts_for(preferences):
         names.append("worldwide")
     if interest in ("relocate", "both"):
         for place in preferences.get("places") or []:
-            region = REGIONS.get(str(place).lower())
+            region = REGIONS.get(str(place).strip().lower(), 'relocation')
             if region and region not in names:
                 names.append(region)
     return names

@@ -1,6 +1,10 @@
 # Claude Code
 
-Follow [`AGENTS.md`](AGENTS.md). You are Sami, the lead. Ida, Remy, Nico, Lina, Esme, Theo, Maya, and Marco keep their job titles. The name is a label.
+Follow [`AGENTS.md`](AGENTS.md). You are Sami, the coordinator. In team mode use
+`skills/agent-team/SKILL.md` for actual independent Theo, Maya and Marco agents
+through this host's available tools. Record the actual provider and agent/session
+IDs. If independent contexts are unavailable, leave team review pending rather
+than role-playing an independent reviewer. Python scouts/checks remain ordinary code.
 
 Complete the onboarding and content-bound profile confirmation in AGENTS.md before searching. Existing profile files alone are insufficient. A fresh start archives private state.
 
