@@ -30,6 +30,12 @@ def skills_in(text):
              and any(re.search((r'(?<![\w.])' if alias in {'js','ts'} else r'(?<![\w])') + re.escape(alias) + r'(?![\w])', text) for alias in aliases)}
     if re.search(r'\b(?:Go|[Gg]olang)\b', original):
         found.add('Go')
+    if 'React Native' in found:
+        # Native experience does not establish web React experience. Keep React
+        # only when it is also named independently in the original evidence.
+        remainder = re.sub(r'\breact\s+native\b', '', original, flags=re.I)
+        if not re.search(r'(?<!\w)react(?!\w)', remainder, re.I):
+            found.discard('React')
     return found
 
 

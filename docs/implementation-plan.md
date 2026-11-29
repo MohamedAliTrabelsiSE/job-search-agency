@@ -1,5 +1,13 @@
 # Evidence-based job workflow
 
+The next release milestones and setup acceptance are tracked in
+[the v1 roadmap](release-v1.md). The development and manual acceptance gates below
+continue to apply.
+
+Current application-CV selection follows the user's later request: requested
+confirmed skills, up to three relevant projects, and at most three PDF pages.
+Earlier requirements to retain every project apply to the master/general CV.
+
 Branch: `codex/evidence-based-job-workflow`. Local review only: no merge, push,
 publication, application submission or email is part of this implementation.
 

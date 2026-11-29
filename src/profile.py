@@ -60,6 +60,8 @@ def validate(facts, preferences):
 
 
 def read_profile(root):
+    from upgrade import require_supported_version
+    require_supported_version(root)
     data = Path(root) / 'data'
     return tuple(json.loads((data / name).read_text(encoding='utf-8')) for name in ('cv_facts.json','preferences.json'))
 
@@ -81,6 +83,9 @@ def ready_errors(root):
         errors = validate(facts, preferences)
         p = Path(root) / 'data/profile-confirmation.json'
         confirmation = json.loads(p.read_text(encoding='utf-8')) if p.exists() else {}
+        if not isinstance(confirmation, dict):
+            errors.append('Invalid profile confirmation. Review facts/preferences, then confirm this revision.')
+            return errors
         if confirmation.get('digest') != digest(facts, preferences):
             errors.append('Profile is unconfirmed or changed. Review facts/preferences, then confirm this revision.')
         return errors

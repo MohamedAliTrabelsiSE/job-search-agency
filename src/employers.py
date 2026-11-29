@@ -21,20 +21,37 @@ HOSTS={'jobs.ashbyhq.com':'ashby','jobs.lever.co':'lever',
        'job-boards.greenhouse.io':'greenhouse','boards.greenhouse.io':'greenhouse'}
 
 
-def queries(facts,prefs):
+def query_plan(facts,prefs):
     from matching import skills_in
-    known=skills_in(json.dumps(facts.get('tech') or []))-skills_in(' '.join(facts.get('never_add') or []))
+    from places import REGIONS
+    from evidence import positive_claim_text
+    known=skills_in(positive_claim_text(facts.get('tech') or []))-skills_in(' '.join(facts.get('never_add') or []))
     priority=['TypeScript','Node.js','NestJS','Python','JavaScript','Java','React']
     stack=[skill for skill in priority if skill in known]+sorted(known-set(priority))
-    common=' '.join(stack[:5])+' software developer'
-    scope='(site:jobs.ashbyhq.com OR site:jobs.lever.co OR site:job-boards.greenhouse.io)'
+    scope='(site:jobs.ashbyhq.com OR site:jobs.lever.co OR site:job-boards.greenhouse.io OR site:boards.greenhouse.io)'
+    roles='("software engineer" OR "software developer" OR "backend developer" OR "full stack" OR "web engineer" OR "platform engineer")'
     searches=[]
+    def add(terms, scout, purpose):
+        query = f'{terms} {scope}'
+        if not any(item['query'] == query for item in searches):
+            searches.append({'query': query, 'scouts': [scout], 'purpose': purpose})
     if prefs.get('interest') in ('remote','both'):
-        searches.append(f'{common} remote worldwide {scope}')
-        searches.append(f'{common} remote {prefs.get("current_country","")} EMEA {scope}')
+        add(f'{roles} remote (worldwide OR global OR anywhere)', 'worldwide', 'Broad remote role families')
+        add(f'{roles} remote "{prefs.get("current_country","")}"', 'worldwide', 'Remote from the confirmed current country')
+        for skill in stack[:5]:
+            add(f'"{skill}" {roles} remote', 'worldwide', 'One confirmed technology at a time')
     if prefs.get('interest') in ('relocate','both'):
-        searches.append(f'{common} visa sponsorship relocation '+ ' OR '.join(prefs.get('places') or [])+' '+scope)
+        for place in dict.fromkeys(str(p).strip() for p in prefs.get('places') or []):
+            scout = REGIONS.get(place.lower(), 'relocation')
+            add(f'{roles} "{place}"', scout, 'Country search without requiring sponsorship wording')
+            add(f'{roles} "{place}" ("visa sponsorship" OR "visa support" OR relocation)', scout, 'Explicit visa or relocation leads; eligibility still needs assessment')
+            for skill in stack[:3]:
+                add(f'"{skill}" {roles} "{place}"', scout, 'Country and individual confirmed technology')
     return searches
+
+
+def queries(facts,prefs):
+    return [item['query'] for item in query_plan(facts,prefs)]
 
 
 def board_from_url(url):
@@ -108,7 +125,9 @@ def main():
     args=p.parse_args()
     ensure_ready(args.root)
     if args.command=='queries':
-        print(json.dumps({'queries':queries(*read_profile(args.root))},indent=2))
+        plan = query_plan(*read_profile(args.root))
+        print(json.dumps({'queries':[item['query'] for item in plan], 'query_plan':plan,
+                          'note':'Execute these with a public search tool; preserve each query and its scouts in imported results.'},indent=2))
     else:
         result=discover_employers(json.loads(args.results.read_text(encoding='utf-8')))
         write_json(args.root/'data/employer-discovery.json',result)

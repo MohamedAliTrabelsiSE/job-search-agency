@@ -731,6 +731,63 @@ def to_pdf(docx_path):
     return pdf_path
 
 
+def build_cover_letter(letter, out_path):
+    """Use the approved document's page frame for a separate application letter."""
+    doc = Document(str(TEMPLATE))
+    _clear_body(doc)
+    _apply_frame(doc, {})
+    title = doc.add_paragraph(style='Title')
+    _spacing(title, after=6)
+    _set_font(title.add_run(letter['name']), size=18, color=BLACK)
+    contact = doc.add_paragraph()
+    _spacing(contact, after=16)
+    _set_font(contact.add_run(' | '.join(letter[k] for k in ('email', 'phone', 'location') if letter.get(k))), size=10, color=BODY)
+    subject = doc.add_paragraph()
+    _spacing(subject, after=16)
+    _set_font(subject.add_run(f"Application for {letter['role']} at {letter['company']}"), size=11, bold=True, color=BLACK)
+    subject.paragraph_format.keep_with_next = True
+    for text in [letter['salutation'], *letter['paragraphs'], letter['closing'] + '\n' + letter['name']]:
+        paragraph = doc.add_paragraph()
+        _spacing(paragraph, after=12, line=1.15)
+        paragraph.paragraph_format.widow_control = True
+        _set_font(paragraph.add_run(text), size=11, color=BLACK)
+    doc.save(str(out_path))
+
+
+def render_cover_letter_files(letter, out_dir):
+    """Stage all letter files; conversion/publication failure retains prior files."""
+    from cover_letter import letter_text
+    folder = Path(out_dir)
+    folder.mkdir(parents=True, exist_ok=True)
+    outputs = [folder / ('cover_letter.' + suffix) for suffix in ('docx', 'txt', 'pdf')]
+    with tempfile.TemporaryDirectory(prefix='.letter-', dir=folder) as staging:
+        stage = Path(staging)
+        build_cover_letter(letter, stage / 'cover_letter.docx')
+        (stage / 'cover_letter.txt').write_text(letter_text(letter), encoding='utf-8')
+        pdf = to_pdf(stage / 'cover_letter.docx')
+        if not pdf.read_bytes().startswith(b'%PDF-'):
+            raise RuntimeError('Converter output is not a PDF.')
+        backups = {path: path.read_bytes() if path.exists() else None for path in outputs}
+        replaced = []
+        try:
+            for destination in outputs:
+                (stage / destination.name).replace(destination)
+                replaced.append(destination)
+        except OSError as exc:
+            for destination in replaced:
+                old = backups[destination]
+                if old is None:
+                    destination.unlink(missing_ok=True)
+                else:
+                    destination.write_bytes(old)
+            raise RuntimeError('Could not publish cover letter files; previous files were retained.') from exc
+    return tuple(outputs)
+
+
+class CvPageLimitError(RuntimeError):
+    """An oversized staged application CV must not replace successful artifacts."""
+
+
 def render_files(cv, out_dir, preferences=None):
     refuse_other_layout(cv, preferences)
     folder = Path(out_dir)
@@ -748,6 +805,14 @@ def render_files(cv, out_dir, preferences=None):
         staged_pdf = to_pdf(staged_docx)
         if not staged_pdf.read_bytes().startswith(b'%PDF-'):
             raise RuntimeError('Converter output is not a PDF.')
+        if cv.get('scope') == 'application':
+            from pypdf import PdfReader
+            from cv_selection import PAGE_LIMIT
+            pages = len(PdfReader(staged_pdf).pages)
+            if pages < 1:
+                raise RuntimeError('Converter output has no pages.')
+            if pages > PAGE_LIMIT:
+                raise CvPageLimitError(f'Application CV has {pages} pages; the maximum is {PAGE_LIMIT}. Review length before applying. Previous files were retained.')
         outputs = [docx_path, text_path, folder/'resume.pdf']
         backups = {path:path.read_bytes() if path.exists() else None for path in outputs}
         replaced = []

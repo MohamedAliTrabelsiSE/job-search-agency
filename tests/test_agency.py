@@ -151,10 +151,10 @@ class AgencyTest(unittest.TestCase):
         text = to_text(normalize(cv))
         self.assertNotIn("Activities", text)
         self.assertNotIn("Stack:", text)
-        self.assertLess(text.index("EXPERIENCE"), text.index("PROJECTS"))
-        self.assertLess(text.index("PROJECTS"), text.index("EDUCATION"))
-        self.assertLess(text.index("EDUCATION"), text.index("SKILLS"))
-        self.assertLess(text.index("SKILLS"), text.index("LANGUAGES"))
+        self.assertNotIn("PROJECTS", text)
+        self.assertNotIn("SKILLS", text)
+        self.assertLess(text.index("EXPERIENCE"), text.index("EDUCATION"))
+        self.assertLess(text.index("EDUCATION"), text.index("LANGUAGES"))
 
     def test_overview_is_not_a_pasted_bullet_and_the_page_stays_locked(self):
         card = {"path": "worldwide", "title": "Backend Engineer", "excerpt": "TypeScript Node.js REST APIs"}
@@ -173,7 +173,8 @@ class AgencyTest(unittest.TestCase):
         self.assertLess(text.index("EDUCATION"), text.index("SKILLS"))
         self.assertLess(text.index("SKILLS"), text.index("LANGUAGES"))
         skills = text.split("SKILLS", 1)[1].split("LANGUAGES", 1)[0]
-        self.assertLess(skills.index("TypeScript"), skills.index("Python"))
+        self.assertIn("TypeScript", skills)
+        self.assertNotIn("Python", skills)
         self.assertNotIn("Languages:", text)
         self.assertTrue(page_is_locked({}))
         self.assertTrue(page_is_locked({"interest": "both"}))
@@ -183,7 +184,7 @@ class AgencyTest(unittest.TestCase):
             refuse_other_layout(cv, {})
         refuse_other_layout(cv, {"template_override": "two columns"})
 
-    def test_draft_keeps_every_project_and_bullet(self):
+    def test_application_caps_relevant_projects_while_general_keeps_inventory(self):
         facts = json.loads(json.dumps(FACTS))
         facts["projects"] = [
             {"name": f"Project {i}", "bullets": [f"Shipped part {i} in TypeScript."], "stack": "TypeScript"}
@@ -191,7 +192,7 @@ class AgencyTest(unittest.TestCase):
         ]
         facts["experience"][0]["bullets"] = [f"Shipped change {i} in TypeScript." for i in range(6)]
         cv = draft(facts, PREFS, {"path": "worldwide", "title": "Backend Engineer", "excerpt": "TypeScript"})
-        self.assertEqual(len(cv["projects"]), 5)
+        self.assertEqual(len(cv["projects"]), 3)
         self.assertEqual(len(cv["experience"][0]["bullets"]), 6)
         preview = build_preview(facts, PREFS)
         self.assertEqual(len(preview["projects"]), 5)

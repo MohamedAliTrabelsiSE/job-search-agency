@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-11-28T15:41:21.874608+00:00",
+  "scope": "Three public-search leads verified through public Ashby feeds; not a market-wide search or evidence of candidate suitability.",
+  "sources": [
+    {
+      "platform": "ashby",
+      "company": "WunderGraph",
+      "status": "healthy",
+      "jobs": 3,
+      "added_to_seeds": true,
+      "evidence_url": "https://jobs.ashbyhq.com/WunderGraph/3ad4fca5-ff71-4e02-b5bd-f1134168137e"
+    },
+    {
+      "platform": "ashby",
+      "company": "zapier",
+      "status": "healthy",
+      "jobs": 9,
+      "added_to_seeds": true,
+      "evidence_url": "https://jobs.ashbyhq.com/zapier/38434b88-086c-424b-8d18-8d006e0b71b8"
+    },
+    {
+      "platform": "ashby",
+      "company": "deel",
+      "status": "healthy",
+      "jobs": 0,
+      "added_to_seeds": false,
+      "evidence_url": "https://jobs.ashbyhq.com/deel/2f13d55a-318b-45fa-be3e-95c8d4c8b413"
+    }
+  ]
+}

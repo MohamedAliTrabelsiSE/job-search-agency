@@ -16,8 +16,10 @@ RULES = {name: ROOT/'config'/('rules.worldwide.yaml' if name == 'worldwide' else
 
 
 def scout_plan(preferences):
-    return [(name, ROOT/'config/sources'/f'{name}.yaml', RULES[name])
-            for name in scouts_for(preferences) if (ROOT/'config/sources'/f'{name}.yaml').exists()]
+    # Remy's wider relocation route starts from existing verified public boards;
+    # public-search imports add employers for countries outside regional groups.
+    return [(name, ROOT/'config/sources'/f'{"worldwide" if name == "relocation" else name}.yaml', RULES[name])
+            for name in scouts_for(preferences)]
 
 
 def run_scouts(preferences, out_dir, roles_path=None, discovery_path=None):

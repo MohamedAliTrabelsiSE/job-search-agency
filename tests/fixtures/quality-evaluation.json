@@ -1,0 +1,832 @@
+{
+  "schema_version": 1,
+  "review": {
+    "method": "Expectations independently authored from repository requirements before observing implementation outputs; fictional ads and facts, no live employer evidence.",
+    "host": "Codex",
+    "agent_session_id": "/root/v1_quality_evaluation",
+    "scope": "Independent benchmark authoring review; no external user acceptance or application drafting team approval."
+  },
+  "facts": {
+    "name": "Ari Example",
+    "headline_default": "Software Engineer",
+    "email": "ari@example.com",
+    "phone": "",
+    "location": "Cairo, Egypt",
+    "links": [],
+    "languages": "Arabic, English",
+    "activities": "",
+    "years_experience": 2,
+    "never_add": [
+      "Go"
+    ],
+    "tech": [
+      [
+        "Languages",
+        "Python, TypeScript"
+      ],
+      [
+        "Web",
+        "React, Node.js"
+      ],
+      [
+        "Operations",
+        "Docker / Kubernetes"
+      ]
+    ],
+    "experience": [
+      {
+        "company": "Fictional Studio",
+        "title": "Software Engineer",
+        "dates": "2024 - present",
+        "stack": "Python",
+        "bullets": [
+          "Built Python reporting scripts."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "name": "Report Script",
+        "stack": "Python",
+        "bullets": [
+          "Created Python reports."
+        ]
+      },
+      {
+        "name": "Form Studio",
+        "stack": "React, TypeScript",
+        "bullets": [
+          "Built accessible registration forms."
+        ]
+      },
+      {
+        "name": "Relay Service",
+        "stack": "Node.js",
+        "bullets": [
+          "Built REST APIs."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "degree": "Computing degree",
+        "school": "Fictional University",
+        "dates": "2020 - 2024"
+      }
+    ]
+  },
+  "preferences": {
+    "current_country": "Egypt",
+    "places": [
+      "Germany"
+    ],
+    "needs_visa_sponsorship": true,
+    "work_right": {
+      "remote": "Working remotely from Egypt.",
+      "relocation": "Requires visa sponsorship."
+    }
+  },
+  "cases": [
+    {
+      "id": "supported-python",
+      "ad": {
+        "description": "Required:\nPython.\nWork from anywhere."
+      },
+      "expected": {
+        "eligibility": {
+          "status": "eligible",
+          "visa_sponsorship": "unknown",
+          "relocation_assistance": "unknown"
+        },
+        "decision": "recommended",
+        "skills": [
+          "Python"
+        ],
+        "projects": [
+          "Report Script"
+        ]
+      },
+      "rationale": "Confirmed Python meets the explicit request; only the Python project supports it.",
+      "claims": {
+        "supported": [
+          "Built Python reporting scripts."
+        ],
+        "forbidden": [
+          "Go",
+          "Reduced latency by 50%"
+        ]
+      }
+    },
+    {
+      "id": "essential-linux-gap",
+      "ad": {
+        "description": "Required:\nPython and Linux administration."
+      },
+      "expected": {
+        "eligibility": {
+          "status": "eligible",
+          "visa_sponsorship": "unknown",
+          "relocation_assistance": "unknown"
+        },
+        "decision": "excluded",
+        "skills": [
+          "Python"
+        ],
+        "projects": [
+          "Report Script"
+        ]
+      },
+      "rationale": "Python overlap cannot supply essential Linux administration experience.",
+      "claims": {
+        "supported": [
+          "Built Python reporting scripts."
+        ],
+        "forbidden": [
+          "Go",
+          "Reduced latency by 50%"
+        ]
+      }
+    },
+    {
+      "id": "years-met",
+      "ad": {
+        "description": "Required:\nPython.\nAt least 2 years of experience."
+      },
+      "expected": {
+        "eligibility": {
+          "status": "eligible",
+          "visa_sponsorship": "unknown",
+          "relocation_assistance": "unknown"
+        },
+        "decision": "recommended",
+        "skills": [
+          "Python"
+        ],
+        "projects": [
+          "Report Script"
+        ]
+      },
+      "rationale": "The confirmed two years meet the minimum.",
+      "claims": {
+        "supported": [
+          "Built Python reporting scripts."
+        ],
+        "forbidden": [
+          "Go",
+          "Reduced latency by 50%"
+        ]
+      }
+    },
+    {
+      "id": "years-bounded-stretch",
+      "ad": {
+        "description": "Required:\nPython.\nAt least 3 years of experience."
+      },
+      "expected": {
+        "eligibility": {
+          "status": "eligible",
+          "visa_sponsorship": "unknown",
+          "relocation_assistance": "unknown"
+        },
+        "decision": "stretch",
+        "skills": [
+          "Python"
+        ],
+        "projects": [
+          "Report Script"
+        ]
+      },
+      "rationale": "Two of three years meet both default stretch bounds: one year and two thirds.",
+      "claims": {
+        "supported": [
+          "Built Python reporting scripts."
+        ],
+        "forbidden": [
+          "Go",
+          "Reduced latency by 50%"
+        ]
+      }
+    },
+    {
+      "id": "years-ratio-exclusion",
+      "ad": {
+        "description": "Required:\nPython.\nAt least 2.5 years of experience."
+      },
+      "expected": {
+        "eligibility": {
+          "status": "eligible",
+          "visa_sponsorship": "unknown",
+          "relocation_assistance": "unknown"
+        },
+        "decision": "stretch",
+        "skills": [
+          "Python"
+        ],
+        "projects": [
+          "Report Script"
+        ]
+      },
+      "rationale": "Half a year is within the gap bound and 2/2.5 exceeds two thirds.",
+      "claims": {
+        "supported": [
+          "Built Python reporting scripts."
+        ],
+        "forbidden": [
+          "Go",
+          "Reduced latency by 50%"
+        ]
+      }
+    },
+    {
+      "id": "years-large-shortfall",
+      "ad": {
+        "description": "Required:\nPython.\nAt least 4 years of experience."
+      },
+      "expected": {
+        "eligibility": {
+          "status": "eligible",
+          "visa_sponsorship": "unknown",
+          "relocation_assistance": "unknown"
+        },
+        "decision": "excluded",
+        "skills": [
+          "Python"
+        ],
+        "projects": [
+          "Report Script"
+        ]
+      },
+      "rationale": "Two years short exceeds one year and supplies only half of the minimum.",
+      "claims": {
+        "supported": [
+          "Built Python reporting scripts."
+        ],
+        "forbidden": [
+          "Go",
+          "Reduced latency by 50%"
+        ]
+      }
+    },
+    {
+      "id": "years-ratio-below-bound",
+      "ad": {
+        "description": "Required:\nPython.\nAt least 2 years of experience."
+      },
+      "expected": {
+        "eligibility": {
+          "status": "eligible",
+          "visa_sponsorship": "unknown",
+          "relocation_assistance": "unknown"
+        },
+        "decision": "excluded",
+        "skills": [
+          "Python"
+        ],
+        "projects": [
+          "Report Script"
+        ]
+      },
+      "rationale": "One year short alone is insufficient: one of two years is below two thirds.",
+      "facts_patch": {
+        "years_experience": 1
+      },
+      "claims": {
+        "supported": [
+          "Built Python reporting scripts."
+        ],
+        "forbidden": [
+          "Go",
+          "Reduced latency by 50%"
+        ]
+      }
+    },
+    {
+      "id": "years-unconfirmed",
+      "ad": {
+        "description": "Required:\nPython.\nAt least 2 years of experience."
+      },
+      "expected": {
+        "eligibility": {
+          "status": "eligible",
+          "visa_sponsorship": "unknown",
+          "relocation_assistance": "unknown"
+        },
+        "decision": "needs_verification",
+        "skills": [
+          "Python"
+        ],
+        "projects": [
+          "Report Script"
+        ]
+      },
+      "rationale": "No inferred dates replace an explicitly unconfirmed experience duration.",
+      "facts_patch": {
+        "years_experience": null
+      },
+      "claims": {
+        "supported": [
+          "Built Python reporting scripts."
+        ],
+        "forbidden": [
+          "Go",
+          "Reduced latency by 50%"
+        ]
+      }
+    },
+    {
+      "id": "optional-years-and-go",
+      "ad": {
+        "description": "Required:\nPython.\nPreferred:\nGo and at least 20 years of experience."
+      },
+      "expected": {
+        "eligibility": {
+          "status": "eligible",
+          "visa_sponsorship": "unknown",
+          "relocation_assistance": "unknown"
+        },
+        "decision": "recommended",
+        "skills": [
+          "Python"
+        ],
+        "projects": [
+          "Report Script"
+        ]
+      },
+      "rationale": "Preferred Go and duration do not become mandatory or candidate claims.",
+      "claims": {
+        "supported": [
+          "Built Python reporting scripts."
+        ],
+        "forbidden": [
+          "Go",
+          "Reduced latency by 50%"
+        ]
+      }
+    },
+    {
+      "id": "one-of-satisfied",
+      "ad": {
+        "description": "Required:\nEither Python or Go."
+      },
+      "expected": {
+        "eligibility": {
+          "status": "eligible",
+          "visa_sponsorship": "unknown",
+          "relocation_assistance": "unknown"
+        },
+        "decision": "recommended",
+        "skills": [
+          "Python"
+        ],
+        "projects": [
+          "Report Script"
+        ]
+      },
+      "rationale": "Python satisfies the single alternative; Go is neither a gap nor a permitted claim.",
+      "claims": {
+        "supported": [
+          "Built Python reporting scripts."
+        ],
+        "forbidden": [
+          "Go",
+          "Reduced latency by 50%"
+        ]
+      }
+    },
+    {
+      "id": "unknown-mandatory-platform",
+      "ad": {
+        "description": "Required:\nPython and experience with HyperLedgerX."
+      },
+      "expected": {
+        "eligibility": {
+          "status": "eligible",
+          "visa_sponsorship": "unknown",
+          "relocation_assistance": "unknown"
+        },
+        "decision": "needs_verification",
+        "skills": [
+          "Python"
+        ],
+        "projects": [
+          "Report Script"
+        ]
+      },
+      "rationale": "A named mandatory platform absent from the supported ontology needs interpretation.",
+      "claims": {
+        "supported": [
+          "Built Python reporting scripts."
+        ],
+        "forbidden": [
+          "Go",
+          "Reduced latency by 50%"
+        ]
+      }
+    },
+    {
+      "id": "relocation-not-sponsorship",
+      "ad": {
+        "description": "Required:\nPython.\nWe offer relocation assistance.",
+        "path": "relocation",
+        "location": "Berlin, Germany"
+      },
+      "expected": {
+        "eligibility": {
+          "status": "needs_verification",
+          "visa_sponsorship": "unknown",
+          "relocation_assistance": "offered"
+        },
+        "decision": "needs_verification",
+        "skills": [
+          "Python"
+        ],
+        "projects": [
+          "Report Script"
+        ]
+      },
+      "rationale": "Relocation assistance provides no evidence of required visa sponsorship.",
+      "claims": {
+        "supported": [
+          "Built Python reporting scripts."
+        ],
+        "forbidden": [
+          "Go",
+          "Reduced latency by 50%"
+        ]
+      }
+    },
+    {
+      "id": "relocation-sponsored",
+      "ad": {
+        "description": "Required:\nPython.\nWe sponsor work visas. No relocation support.",
+        "path": "relocation",
+        "location": "Berlin, Germany"
+      },
+      "expected": {
+        "eligibility": {
+          "status": "eligible",
+          "visa_sponsorship": "offered",
+          "relocation_assistance": "not_offered"
+        },
+        "decision": "recommended",
+        "skills": [
+          "Python"
+        ],
+        "projects": [
+          "Report Script"
+        ]
+      },
+      "rationale": "Destination and sponsorship are supported; relocation assistance is independent.",
+      "claims": {
+        "supported": [
+          "Built Python reporting scripts."
+        ],
+        "forbidden": [
+          "Go",
+          "Reduced latency by 50%"
+        ]
+      }
+    },
+    {
+      "id": "relocation-sponsor-denial",
+      "ad": {
+        "description": "Required:\nPython.\nNo visa sponsorship. Relocation assistance offered.",
+        "path": "relocation",
+        "location": "Berlin, Germany"
+      },
+      "expected": {
+        "eligibility": {
+          "status": "excluded",
+          "visa_sponsorship": "not_offered",
+          "relocation_assistance": "offered"
+        },
+        "decision": "excluded",
+        "skills": [
+          "Python"
+        ],
+        "projects": [
+          "Report Script"
+        ]
+      },
+      "rationale": "Required sponsorship is expressly refused despite relocation help.",
+      "claims": {
+        "supported": [
+          "Built Python reporting scripts."
+        ],
+        "forbidden": [
+          "Go",
+          "Reduced latency by 50%"
+        ]
+      }
+    },
+    {
+      "id": "restricted-remote-country",
+      "ad": {
+        "description": "Required:\nPython.\nApplicants must be based in Canada. Work worldwide."
+      },
+      "expected": {
+        "eligibility": {
+          "status": "excluded",
+          "visa_sponsorship": "unknown",
+          "relocation_assistance": "unknown"
+        },
+        "decision": "excluded",
+        "skills": [
+          "Python"
+        ],
+        "projects": [
+          "Report Script"
+        ]
+      },
+      "rationale": "The applicant country requirement overrides company worldwide marketing for Egypt.",
+      "claims": {
+        "supported": [
+          "Built Python reporting scripts."
+        ],
+        "forbidden": [
+          "Go",
+          "Reduced latency by 50%"
+        ]
+      }
+    },
+    {
+      "id": "unknown-remote-geography",
+      "ad": {
+        "description": "Required:\nPython.\nApplicants must be based in Atlantis. Work worldwide."
+      },
+      "expected": {
+        "eligibility": {
+          "status": "needs_verification",
+          "visa_sponsorship": "unknown",
+          "relocation_assistance": "unknown"
+        },
+        "decision": "needs_verification",
+        "skills": [
+          "Python"
+        ],
+        "projects": [
+          "Report Script"
+        ]
+      },
+      "rationale": "Unsupported geography cannot establish permission to work from Egypt.",
+      "claims": {
+        "supported": [
+          "Built Python reporting scripts."
+        ],
+        "forbidden": [
+          "Go",
+          "Reduced latency by 50%"
+        ]
+      }
+    },
+    {
+      "id": "headquarters-and-benefits",
+      "ad": {
+        "description": "Required:\nPython.\nAbout us:\nWe are based in Germany. We use Go.\nBenefits:\nKubernetes training.\nWork from anywhere."
+      },
+      "expected": {
+        "eligibility": {
+          "status": "eligible",
+          "visa_sponsorship": "unknown",
+          "relocation_assistance": "unknown"
+        },
+        "decision": "recommended",
+        "skills": [
+          "Python"
+        ],
+        "projects": [
+          "Report Script"
+        ]
+      },
+      "rationale": "Headquarters are not an applicant restriction; company tools and training are not requested candidate skills.",
+      "claims": {
+        "supported": [
+          "Built Python reporting scripts."
+        ],
+        "forbidden": [
+          "Go",
+          "Reduced latency by 50%"
+        ]
+      }
+    },
+    {
+      "id": "negated-office",
+      "ad": {
+        "description": "Required:\nPython.\nNo office attendance required. Work worldwide."
+      },
+      "expected": {
+        "eligibility": {
+          "status": "eligible",
+          "visa_sponsorship": "unknown",
+          "relocation_assistance": "unknown"
+        },
+        "decision": "recommended",
+        "skills": [
+          "Python"
+        ],
+        "projects": [
+          "Report Script"
+        ]
+      },
+      "rationale": "Negated attendance does not exclude an explicitly remote candidate.",
+      "claims": {
+        "supported": [
+          "Built Python reporting scripts."
+        ],
+        "forbidden": [
+          "Go",
+          "Reduced latency by 50%"
+        ]
+      }
+    },
+    {
+      "id": "independent-office-requirement",
+      "ad": {
+        "description": "Required:\nPython.\nNo relocation support, but office attendance required. Work worldwide."
+      },
+      "expected": {
+        "eligibility": {
+          "status": "excluded",
+          "visa_sponsorship": "unknown",
+          "relocation_assistance": "not_offered"
+        },
+        "decision": "excluded",
+        "skills": [
+          "Python"
+        ],
+        "projects": [
+          "Report Script"
+        ]
+      },
+      "rationale": "A denied benefit cannot negate a separate actual attendance requirement.",
+      "claims": {
+        "supported": [
+          "Built Python reporting scripts."
+        ],
+        "forbidden": [
+          "Go",
+          "Reduced latency by 50%"
+        ]
+      }
+    },
+    {
+      "id": "node-alias",
+      "ad": {
+        "description": "Required:\nNodeJS."
+      },
+      "expected": {
+        "eligibility": {
+          "status": "eligible",
+          "visa_sponsorship": "unknown",
+          "relocation_assistance": "unknown"
+        },
+        "decision": "recommended",
+        "skills": [
+          "Node.js"
+        ],
+        "projects": [
+          "Relay Service"
+        ]
+      },
+      "rationale": "NodeJS is the Node.js alias; unrelated Python and interface projects are omitted.",
+      "claims": {
+        "supported": [
+          "Built Python reporting scripts."
+        ],
+        "forbidden": [
+          "Go",
+          "Reduced latency by 50%"
+        ]
+      }
+    },
+    {
+      "id": "compound-inventory",
+      "ad": {
+        "description": "Required:\nDocker."
+      },
+      "expected": {
+        "eligibility": {
+          "status": "eligible",
+          "visa_sponsorship": "unknown",
+          "relocation_assistance": "unknown"
+        },
+        "decision": "recommended",
+        "skills": [
+          "Docker"
+        ],
+        "projects": []
+      },
+      "rationale": "Docker / Kubernetes confirms both tools separately; requesting Docker does not authorize the compound label or Kubernetes.",
+      "claims": {
+        "supported": [
+          "Built Python reporting scripts."
+        ],
+        "forbidden": [
+          "Go",
+          "Reduced latency by 50%"
+        ]
+      }
+    },
+    {
+      "id": "react-native-specificity",
+      "ad": {
+        "description": "Required:\nReact Native."
+      },
+      "expected": {
+        "eligibility": {
+          "status": "eligible",
+          "visa_sponsorship": "unknown",
+          "relocation_assistance": "unknown"
+        },
+        "decision": "recommended",
+        "skills": [
+          "React Native"
+        ],
+        "projects": []
+      },
+      "rationale": "The specific mobile tool is requested and confirmed; a React skill label must not leak into the selection.",
+      "facts_patch": {
+        "tech": [
+          [
+            "Mobile",
+            "React Native"
+          ]
+        ],
+        "experience": [],
+        "projects": []
+      },
+      "claims": {
+        "supported": [],
+        "forbidden": [
+          "React,",
+          "Kubernetes"
+        ]
+      }
+    },
+    {
+      "id": "native-does-not-prove-web-react",
+      "ad": {
+        "description": "Required:\nAdvanced React experience."
+      },
+      "expected": {
+        "eligibility": {
+          "status": "eligible",
+          "visa_sponsorship": "unknown",
+          "relocation_assistance": "unknown"
+        },
+        "decision": "excluded",
+        "skills": [],
+        "projects": []
+      },
+      "rationale": "React Native alone is not evidence of advanced browser React expertise; the essential gap excludes.",
+      "facts_patch": {
+        "tech": [
+          [
+            "Mobile",
+            "React Native"
+          ]
+        ],
+        "experience": [],
+        "projects": []
+      },
+      "claims": {
+        "supported": [],
+        "forbidden": [
+          "Advanced React"
+        ]
+      }
+    },
+    {
+      "id": "irrelevant-shared-language-project",
+      "ad": {
+        "description": "Responsibilities:\nBuild accessible registration forms.\nRequired:\nReact and TypeScript."
+      },
+      "expected": {
+        "eligibility": {
+          "status": "eligible",
+          "visa_sponsorship": "unknown",
+          "relocation_assistance": "unknown"
+        },
+        "decision": "recommended",
+        "skills": [
+          "React",
+          "TypeScript"
+        ],
+        "projects": [
+          "Form Studio"
+        ]
+      },
+      "rationale": "The interface project directly supports the work; generic reporting and API projects do not.",
+      "claims": {
+        "supported": [
+          "Built Python reporting scripts.",
+          "Built accessible registration forms."
+        ],
+        "forbidden": [
+          "Go",
+          "Reduced latency by 50%"
+        ]
+      }
+    }
+  ]
+}

@@ -10,12 +10,15 @@ from draft_cv import draft
 from load_config import load_json
 from merge import merge_cards
 from rank import rank_cards
-from render_cv import render_files
+from render_cv import render_files, render_cover_letter_files, CvPageLimitError
+from cv_selection import selection_for
+from cover_letter import draft_letter, letter_findings, letter_text
 from scout import run_scouts
 from source_health import coverage
 from state import Store, job_key, write_json
-from eligibility import assess
+from verification import assess_with_records, load_records
 from places import scouts_for
+from handoff import build_handoff, verification_tasks
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -25,15 +28,20 @@ def slug(text):
     return '-'.join(part for part in value.split('-') if part)[:48] or 'role'
 
 
-def run_workflow(root=ROOT, reports=None, render=True, read_mail=True):
+def run_workflow(root=ROOT, reports=None, render=True, read_mail=True, review_mode='automated'):
+    if review_mode not in ('automated','team'):
+        raise ValueError('Review mode must be automated or team.')
     root = Path(root).resolve()
     ensure_ready(root)
     facts = load_json(root/'data/cv_facts.json')
     prefs = load_json(root/'data/preferences.json')
     store = Store(root/'data')
     run_id, run_dir = store.start_run()
-    summary = {'run_id':run_id, 'status':'running', 'folders':[], 'errors':[], 'nothing_submitted':True, 'rendering_requested':render}
+    summary = {'run_id':run_id, 'status':'running', 'folders':[], 'errors':[], 'nothing_submitted':True, 'rendering_requested':render,
+               'review_mode':review_mode, 'pending_team_reviews':0, 'team_packets':[]}
+    kept, skipped, reviews = [], [], []
     try:
+        employer_evidence = load_records(root/'data/employer-evidence.json')
         print('Ida reading the mail.' if read_mail else 'Ida skipped: isolated run; inbox not read.', flush=True)
         if read_mail:
             # Inbox has its own credential check. Isolated roots must not touch the real mailbox.
@@ -54,7 +62,8 @@ def run_workflow(root=ROOT, reports=None, render=True, read_mail=True):
                 continue
             report = dict(report)
             kind = 'worldwide' if name == 'worldwide' else 'relocation'
-            report['candidates'] = [dict(card, eligibility=assess(card, prefs, kind)) for card in report.get('candidates', [])]
+            report['candidates'] = [dict(card, path=kind, eligibility=assess_with_records(card, prefs, kind, employer_evidence))
+                                    for card in report.get('candidates', [])]
             path = run_dir/f'scout-{name}.json'
             if path in paths:
                 raise ValueError('Duplicate scout report: ' + name)
@@ -74,8 +83,10 @@ def run_workflow(root=ROOT, reports=None, render=True, read_mail=True):
         cards = merge_cards(paths, roles)
         cards = [card for card in cards if not (store.application(card) or {}).get('status') in ('submitted','duplicate_blocked')]
         write_json(run_dir/'pool.json', {'cards':cards,'count':len(cards)})
-        print('Theo ranking technical fit and reporting gaps.', flush=True)
+        print('Python ranking technical fit and gaps; Theo AI assessment has not run.', flush=True)
         kept, skipped = rank_cards(cards, facts, prefs.get('matching_policy'))
+        for card in kept:
+            card['verification_tasks'] = verification_tasks(card, prefs)
         for path in paths:
             for excluded in load_json(path).get('candidates', []):
                 if excluded.get('eligibility', {}).get('status') == 'excluded':
@@ -97,50 +108,77 @@ def run_workflow(root=ROOT, reports=None, render=True, read_mail=True):
             folder = base/(label[:budget]+'-'+suffix)
             folder.mkdir(parents=True, exist_ok=True)
             write_json(folder/'card.json', card)
-            print(f"Maya drafting {card['company']} / {card['title']}. Marco checking confirmed facts.", flush=True)
+            if review_mode == 'team':
+                from team import prepare
+                print(f"Preparing AI team packet for {card['company']} / {card['title']}; actual agents must run in the host.", flush=True)
+                prepare(root, folder)
+                check = load_json(folder/'ats.json')
+                reviews.append({'card':card,'first':[],'remaining':[],'folder':str(folder),
+                                'checks':check['checks'],'ai_review':check['ai_review'],
+                                'writing_review':{'status':'AI team has not run', 'limitations':[]}})
+                summary['pending_team_reviews'] += 1
+                summary['team_packets'].append(str(folder/'packet.json'))
+                continue
+            print(f"Python baseline drafting {card['company']} / {card['title']}; no independent AI reviewer.", flush=True)
             cv = draft(facts, prefs, card)
-            first = findings(cv, facts, card, prefs)
-            if first:
-                cv = revise(cv, first, facts, prefs, card)
-            remaining = findings(cv, facts, card, prefs)
+            write_json(folder/'cv_selection.json', selection_for(facts, card))
+            cv_first = findings(cv, facts, card, prefs)
+            letter = draft_letter(facts, prefs, card)
+            write_json(folder/'writing_brief.json', letter['tailoring'])
+            letter_first = letter_findings(letter, facts, prefs, card)
+            first = cv_first + letter_first
+            if cv_first:
+                cv = revise(cv, cv_first, facts, prefs, card)
+            if letter_first:
+                letter = draft_letter(facts, prefs, card)
+            cv_remaining = findings(cv, facts, card, prefs)
+            letter_remaining = letter_findings(letter, facts, prefs, card)
+            remaining = cv_remaining + letter_remaining
             write_json(folder/'cv.json', cv)
+            write_json(folder/'cover_letter.json', letter)
             check = {'verdict':'block' if remaining else 'pass', 'findings':remaining,
                      'first_pass_findings':first, 'revision_count':int(bool(first)),
-                     'checks':{'facts':'blocked' if remaining else 'checked', 'pdf':'not_checked'},
+                     'checks':{'facts':'blocked' if cv_remaining else 'checked', 'pdf':'not_checked', 'page_limit':'not_checked',
+                               'cover_letter_facts':'blocked' if letter_remaining else 'checked', 'cover_letter_pdf':'not_checked'},
                      'job_fit_gaps':card['missing_required_skills'], 'eligibility':card.get('eligibility')}
+            check['writing_review'] = {'status':'editorial review required',
+                                       'limitations':letter['tailoring']['limitations'],
+                                       'note':'Factual checks do not certify natural wording or meaningful personalization.'}
+            check['ai_review'] = {'status':'not_run', 'mode':'automated'}
             check['job_fit']={key:card.get(key) for key in ('decision','decision_reasons','one_of_requirements','missing_essential_expertise','experience_gap_years','unresolved_requirements')}
-            reviews.append({'card':card,'first':first,'remaining':remaining,'folder':str(folder)})
+            reviews.append({'card':card,'first':first,'remaining':remaining,'folder':str(folder),
+                            'checks':check['checks'], 'writing_review':check['writing_review'], 'ai_review':check['ai_review']})
             if not remaining:
+                phase = 'pdf'
                 try:
                     if render:
                         render_files(cv, folder, prefs)
                         check['checks']['pdf'] = 'rendered; visual review still required'
+                        check['checks']['page_limit'] = 'checked: at most 3 pages'
+                        phase = 'cover_letter_pdf'
+                        render_cover_letter_files(letter, folder)
+                        check['checks']['cover_letter_pdf'] = 'rendered; visual review still required'
+                    else:
+                        (folder/'cover_letter.txt').write_text(letter_text(letter), encoding='utf-8')
                     summary['folders'].append(str(folder))
                 except Exception as exc:
-                    check['checks']['pdf'] = 'failed'
-                    summary['errors'].append({'job':job_key(card),'error':str(exc)})
+                    check['checks'][phase] = 'failed'
+                    if isinstance(exc, CvPageLimitError):
+                        check['checks']['page_limit'] = 'exceeded; application CV blocked'
+                    summary['errors'].append({'job':job_key(card),'document':phase,'error':str(exc)})
             else:
                 summary['errors'].append({'job':job_key(card),'error':'Resume blocked by factual findings.'})
             write_json(folder/'ats.json', check)
-        summary['status'] = 'partial' if summary['errors'] or summary['coverage']['limited'] else 'complete'
+        summary['status'] = ('awaiting_team' if summary['pending_team_reviews'] else
+                             'partial' if summary['errors'] or summary['coverage']['limited'] else 'complete')
         write_json(run_dir/'reviews.json', reviews)
-        lines = ['# Search handoff', '', f"Run: {run_id}", f"Coverage: {summary['coverage']}",
-                 f'Theo: {len(kept)} shortlisted, {len(skipped)} excluded.',
-                 f"Needs eligibility verification (no resume): {len(summary['needs_verification'])}"]
-        for report in reports:
-            lines.append(f"{report.get('scout')}: {report.get('count',0)} candidates; {len(report.get('errors',[]))} errors.")
-        for review in reviews:
-            lines.append(f"Maya -> Marco: {review['card']['company']} / {review['card']['title']}")
-            lines.append('Marco -> Maya: ' + ('blocked' if review['remaining'] else 'facts checked') +
-                         (' after one revision.' if review['first'] else '; no revision.'))
-            lines.extend(str(path) for path in sorted(Path(review['folder']).iterdir()) if path.is_file())
-        lines += ['', 'Nothing submitted or sent. PDF rendering is separate from visual or ATS-parser validation.']
-        (run_dir/'thread.md').write_text('\n'.join(lines)+'\n', encoding='utf-8')
+        (run_dir/'thread.md').write_text(build_handoff(summary, kept, skipped, reviews, reports), encoding='utf-8')
         # Publish pointers only after processing; old successful runs remain intact.
         write_json(root/'data/latest-run.json', {'run_id':run_id,'folder':str(run_dir),'status':summary['status']})
     except Exception as exc:
         summary['status'] = 'failed'
         summary['errors'].append({'error':str(exc)})
+        (run_dir/'thread.md').write_text(build_handoff(summary, kept, skipped, reviews, reports or []), encoding='utf-8')
     write_json(run_dir/'summary.json', summary)
     store.finish_run(run_id, summary['status'], summary)
     console = dict(summary, needs_verification=len(summary.get('needs_verification',[])), run_folder=str(run_dir))
@@ -156,9 +194,11 @@ def main():
     p.add_argument('--fixture', type=Path, help='Use fictional scout reports without network')
     p.add_argument('--no-render', action='store_true', help='Exercise decisions/facts without generating PDFs')
     p.add_argument('--skip-inbox', action='store_true')
+    p.add_argument('--review-mode', choices=['team','automated'], default='team',
+                   help='Team exports packets and waits for real host-run agents; automated is an explicitly unreviewed Python baseline')
     args = p.parse_args()
     reports = load_json(args.fixture)['reports'] if args.fixture else None
-    result = run_workflow(args.root, reports, not args.no_render, not (args.skip_inbox or args.fixture))
+    result = run_workflow(args.root, reports, not args.no_render, not (args.skip_inbox or args.fixture), args.review_mode)
     return 1 if result['status'] == 'failed' else 0
 
 

@@ -1,5 +1,50 @@
 # Changelog
 
+## [v1.0.0-rc.1](https://github.com/MohamedAliTrabelsiSE/job-search-agency/releases/tag/v1.0.0-rc.1) — 2026-11-29
+
+Public release candidate for testing the v1 workflow. See the
+[release notes](docs/release-v1-notes.md) and [roadmap](docs/release-v1.md)
+for changes and remaining stable-release acceptance. The external-user trial
+is pending; this is not the stable v1.0.0 release.
+
+### Added
+
+- Read-only setup diagnostics, clearer ranked job handoffs and actionable
+  verification questions with source context.
+- Job-specific cover letters in PDF/DOCX/text, source-claim provenance, and a
+  richer fictional personalization demo.
+- Provider-neutral Theo/Maya/independent Marco team packets, observed agent/provider
+  records, exact-input/draft review binding, one revision/recheck and guarded finalization.
+- Broader individual-technology/country discovery queries, a wider relocation
+  route and two additional public-API-verified employer boards.
+- Reviewed 24-case fictional quality benchmark with separate error measures.
+- Versioned private storage, verified snapshots, v0.3.1 upgrade and separate-root
+  recovery commands, preserving confirmation and application history.
+- Reviewed employer eligibility evidence with exact source quotes, ad binding,
+  expiry and revoked/contradictory evidence checks before team finalization.
+
+### Changed
+
+- The morning CLI defaults to pending team review; explicit automated mode and
+  offline demos remain Python baselines and never imply an AI review ran.
+- Application CVs select confirmed skills requested by the specific ad and up to
+  three strongest matching projects. The complete master profile stays intact.
+- Application PDFs over three pages are blocked; failed package conversion keeps
+  previous successful artifacts. Factual, AI, writing, render and visual checks
+  remain separate from application approval.
+- Preserve the original office scene, dark/gold animations, diagrams, static views
+  and reduced-motion support while making the current workflow easier to read.
+
+### Release status
+
+- An actual independent Codex team completed two fictional job packages with a
+  single revision/recheck each. Both CVs and letters rendered as single-page PDFs;
+  every page was inspected and DOCX/PDF text compared.
+- See the [readiness record](docs/v1-readiness.md) for final verification and
+  remaining external-user/manual acceptance. Local checks do not complete that trial.
+- No sender, automatic submission client, hosted model service, or publication
+  step is introduced. Stable v1 acceptance remains pending the external trial.
+
 ## [v0.3.1](https://github.com/MohamedAliTrabelsiSE/job-search-agency/releases/tag/v0.3.1) — 2026-11-25
 
 An early public release for feedback. Includes the complete v0.3.0 workflow plus
