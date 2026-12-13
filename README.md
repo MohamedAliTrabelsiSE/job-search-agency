@@ -5,13 +5,13 @@
 A local job-search assistant: find openings, explain eligibility and skill gaps,
 prepare truthful resumes, then stop for the person's decision.
 
-**Stable release:** [v1.0.0](https://github.com/MohamedAliTrabelsiSE/job-search-agency/releases/tag/v1.0.0)
+**Stable release:** [latest stable version](https://github.com/MohamedAliTrabelsiSE/job-search-agency/releases/latest)
 — [what changed](CHANGELOG.md). Existing users should review the upgrade notes.
 
 [GitHub Releases](https://github.com/MohamedAliTrabelsiSE/job-search-agency/releases)
 · [v1 roadmap](docs/release-v1.md) · [v1 release notes](docs/release-v1-notes.md)
 
-The maintainer completed manual review and approved v1 as stable, explicitly
+For v1.0.0, the maintainer completed manual review and approved v1 as stable, explicitly
 waiving the planned external-user trial. The previous stable release is [v0.3.1](https://github.com/MohamedAliTrabelsiSE/job-search-agency/releases/tag/v0.3.1).
 
 This project is in active development, and early-user feedback is welcome. It runs
@@ -70,6 +70,12 @@ For Word on Windows, install `pywin32` in the same Python environment as this pr
 Open the repo in your coding assistant and follow [AGENTS.md](AGENTS.md). It asks
 for a general resume, reads back its facts for confirmation, then asks remote or
 relocation preferences and work-right needs. Save these privately under `data/`.
+
+Agents load the required [workflow stage references](docs/workflows/) when they
+reach that stage and reuse confirmed, unchanged answers. The smaller entry rules
+retain onboarding questions, tailored CVs and cover letters, independent review,
+rendered-page inspection and your application decision. See the
+[v1.0.1 token-efficiency notes](docs/release-v1.0.1.md) for measured scope.
 
 ```powershell
 python src/profile.py show
