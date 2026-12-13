@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.0.1 — 2026-12-13
+
+- Reduce repeated agent context through required stage-specific workflow references
+  and shared Claude/Cursor pointers; all original workflow sections are retained.
+- Reuse unchanged confirmed answers while preserving questions, profile confirmation,
+  tailored CV/cover-letter generation, independent review and document quality gates.
+- Add workflow-routing regressions and measured instruction-size release notes.
+- Application code, prompts, templates, dependencies and private data formats are
+  unchanged. No automatic application submission is added. See
+  [release notes](docs/release-v1.0.1.md) for scope and upgrade guidance.
+
 ## [v1.0.0](https://github.com/MohamedAliTrabelsiSE/job-search-agency/releases/tag/v1.0.0) — 2026-11-29
 
 ### Stable release
